@@ -11,10 +11,9 @@
 
 (function() {
 	"use strict";
-	let w = window;
 
 	// EFT maps site which has rotating logo in the side menu
-	if (/https:\/\/eft.su/.test(w.location.href)) {
+	if (/https:\/\/eft.su/.test(window.location.href)) {
 		const observer = new MutationObserver(() => {
 			destroyBlocks(
 				"button[title=\"Свернуть меню\"]",
@@ -27,16 +26,33 @@
 			subtree: true,
 		});
 	}
+
+	if (/https:\/\/youtube.com/.test(window.location.href)) {
+		removePlaylistFromYoutubeUrl();
+	}
 })();
 
 
 function destroyBlocks(...selectors) {
 	const selector = selectors.join(",");
 	const blocks = document.querySelectorAll(selector);
+
 	if (blocks) {
 		blocks.forEach(block => block.remove());
 	}
+
 	else {
 		console.log("No blocks found by selector:", selector);
+	}
+}
+
+
+function removePlaylistFromYoutubeUrl() {
+	const url = window.location.href;
+	const listStr = "&list=WL";
+	
+	if (url.includes(listStr)) {
+		const newUrl = url.split(listStr)[0];
+		window.location.replace(newUrl);
 	}
 }
