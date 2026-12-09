@@ -5,6 +5,7 @@
 // @description  cleans some annoying blocks on different websites
 // @author       rrapcat
 // @match        https://eft.su/*
+// @match        https://youtube.com/*
 // @grant        none
 // ==/UserScript==
 
