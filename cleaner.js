@@ -28,7 +28,7 @@
 		});
 	}
 
-	if (/https:\/\/youtube.com/.test(window.location.href)) {
+	if (/https:\/\/www.youtube.com/.test(window.location.href)) {
 		removePlaylistFromYoutubeUrl();
 	}
 })();
