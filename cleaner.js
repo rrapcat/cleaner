@@ -50,13 +50,21 @@ function onDomReady() {
 			subtree: true,
 		});
 	}
+
+	// Youtube: Alt + 1 to toggle visibility of recommended videos
+	if (/https:\/\/www.youtube.com/.test(window.location.href)) {
+		document.addEventListener("keyup", e => {
+			if (e.altKey && e.key === "1") {
+				toggleRecomVideos();
+			}
+		});
+	}
 }
 
 
 function destroyBlocks(...selectors) {
 	const selector = selectors.join(",");
 	const blocks = document.querySelectorAll(selector);
-
 	if (blocks) {
 		blocks.forEach(block => block.remove());
 	} else {
@@ -68,9 +76,22 @@ function destroyBlocks(...selectors) {
 function removePlaylistFromYoutubeUrl() {
 	const url = window.location.href;
 	const listStr = "&list=WL";
-
 	if (url.includes(listStr)) {
 		const newUrl = url.split(listStr)[0];
 		window.location.replace(newUrl);
 	}
+}
+
+
+function toggleRecomVideos() {
+	const recomCol = document.querySelector("#columns #secondary");
+	if (!recomCol) {
+		console.log("no recommendations column found");
+		return;
+	}
+
+	const hiddenAttrName = "data-hidden";
+	const isHidden = recomCol.hasAttribute(hiddenAttrName);
+	recomCol.style.visibility = isHidden ? "visible" : "hidden";
+	recomCol.toggleAttribute(hiddenAttrName);
 }
