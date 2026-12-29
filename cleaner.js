@@ -6,6 +6,7 @@
 // @author       rrapcat
 // @match        https://eft.su/*
 // @match        https://www.youtube.com/*
+// @match        https://v2.shlib.life/*
 // @grant        none
 // @run-at       document-start
 // ==/UserScript==
