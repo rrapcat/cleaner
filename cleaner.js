@@ -59,6 +59,20 @@ function onDomReady() {
 			}
 		});
 	}
+
+	// slashlib hide New Year's event
+	if (/https:\/\/v2.shlib.life/.test(window.location.href)) {
+		const observer = new MutationObserver(() => {
+			destroyBlocks(
+				"div:has(> section[aria-label=\"Ивент «Ёлкино»\"])",
+			);
+		});
+
+		observer.observe(document.body, {
+			childList: true,
+			subtree: true,
+		});
+	}
 }
 
 
